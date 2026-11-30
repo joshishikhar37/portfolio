@@ -46,7 +46,7 @@ if (file_exists($contentDataFile)) {
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Questrial:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -63,6 +63,7 @@ if (file_exists($contentDataFile)) {
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/enhancements.css" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -104,17 +105,17 @@ if (file_exists($contentDataFile)) {
     <!-- Hero Section -->
     <section id="hero" class="hero section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
 
         <div class="row align-items-center content">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-6">
             <h2>Transforming Ideas into Intuitive Digital Experiences</h2>
             <p class="lead">Full-cycle project management and user-centered design expertise. Specializing in Agile methodologies, React development, and Figma design for seamless product delivery.</p>
-            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="300">
+            <div class="cta-buttons">
               <a href="#portfolio" class="btn btn-primary">View My Projects</a>
               <a href="#contact" class="btn btn-outline">Get In Touch</a>
             </div>
-            <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+            <div class="hero-stats">
               <?php foreach ($contentData['stats'] as $stat): ?>
               <div class="stat-item">
                 <span class="stat-number counter" data-target="<?php echo htmlspecialchars($stat['number']); ?>">0</span>
@@ -125,7 +126,7 @@ if (file_exists($contentDataFile)) {
           </div>
           <div class="col-lg-6">
             <div class="hero-image">
-              <img src="<?php echo getImagePath('profile', 'profile-1.webp'); ?>" alt="Portfolio Hero Image" class="img-fluid" data-aos="zoom-out" data-aos-delay="300">
+              <img src="<?php echo getImagePath('profile', 'profile-1.webp'); ?>" alt="Shikhar Joshi at work" class="img-fluid">
               <div class="shape-1"></div>
               <div class="shape-2"></div>
             </div>
@@ -404,7 +405,7 @@ if (file_exists($contentDataFile)) {
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item <?php echo htmlspecialchars($item['category']); ?>">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="<?php echo getImagePath('portfolio', htmlspecialchars($item['image'])); ?>" class="img-fluid" alt="" loading="lazy">
+                  <img src="<?php echo getImagePath('portfolio', htmlspecialchars($item['image'])); ?>" class="img-fluid" alt="<?php echo htmlspecialchars($item['title']); ?>" loading="lazy">
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
                       <a href="<?php echo getImagePath('portfolio', htmlspecialchars($item['image'])); ?>" class="glightbox preview-link" data-gallery="portfolio-gallery"><i class="bi bi-eye"></i></a>
@@ -675,6 +676,7 @@ if (file_exists($contentDataFile)) {
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/enhancements.js"></script>
 
 </body>
 
