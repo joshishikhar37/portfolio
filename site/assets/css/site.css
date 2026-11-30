@@ -1,0 +1,316 @@
+/**
+ * Pass 2: content structure, missing template tokens, dark mode.
+ * Loaded after enhancements.css.
+ */
+
+/* main.css references these but the template never defined them */
+:root,
+.light-background {
+  --surface-color: var(--color-surface);
+  --heading-color: var(--color-heading);
+  --light-background-color: var(--color-light-background);
+  --default-color: var(--color-text-primary);
+  --background-color: var(--color-background);
+  --accent-color: var(--color-primary);
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--default-color);
+}
+
+/* Section titles: solid colour, no gradient text, no squiggle ornament */
+.section-title h2 {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--heading-color);
+}
+
+.section-title .title-shape { display: none; }
+
+.section-title p {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+/* Hero proof line (replaces the stat counters) */
+.hero .hero-proof {
+  max-width: 32rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
+@media (max-width: 991px) {
+  .hero .hero-proof { margin-inline: auto; }
+}
+
+/* Skills: text, no bars */
+.skills .skill-box {
+  height: 100%;
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.skills .skill-box p { margin: 0; }
+
+/* Portfolio: whole card is the link; first project is featured */
+.portfolio a.portfolio-card {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio .portfolio-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.portfolio .portfolio-more i {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.portfolio a.portfolio-card:hover .portfolio-more i {
+  transform: translateX(4px);
+}
+
+@media (min-width: 992px) {
+  .portfolio .portfolio-card.is-featured {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+  }
+
+  .portfolio .portfolio-card.is-featured .portfolio-image img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .portfolio .portfolio-card.is-featured .portfolio-content {
+    padding: 2.5rem;
+  }
+
+  .portfolio .portfolio-card.is-featured h3 {
+    font-size: 1.9rem;
+  }
+}
+
+/* Services: an ordered list with proof under each line */
+.services .service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: svc;
+}
+
+.services .service-list li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--color-border);
+  counter-increment: svc;
+}
+
+.services .service-list li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services .service-list li::before {
+  content: counter(svc);
+  grid-row: span 3;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.services .service-list h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.4rem;
+}
+
+.services .service-list p { margin: 0; }
+
+.services .service-list .service-proof {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+/* Contact form status */
+.contact .form-status {
+  min-height: 1.5em;
+  margin: 0 0 0.75rem;
+  font-weight: 500;
+}
+
+.contact .form-status.is-error { color: var(--color-error); }
+.contact .form-status.is-ok { color: var(--color-success); }
+
+.contact .btn-submit[aria-busy="true"] {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Footer: closing call to action */
+.footer .footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.footer .footer-cta-title {
+  max-width: 28rem;
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--heading-color);
+}
+
+.footer .footer-cta .btn {
+  border-radius: 50px;
+  padding: 0.8rem 1.75rem;
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+}
+
+/* Case-study pages */
+.case-study-page .case-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
+.case-study-page .case-header a {
+  color: var(--default-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.case-study-page .case-header a:hover { color: var(--accent-color); }
+
+.case-study-page .case {
+  max-width: 900px;
+  padding-block: 3rem 5rem;
+}
+
+.case-study-page .case-category {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.case-study-page .case h1 {
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--heading-color);
+  margin-bottom: 1.25rem;
+}
+
+.case-study-page .case-summary {
+  max-width: 40rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.case-study-page .case-figure {
+  margin: 3rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.case-study-page .case-next {
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.case-study-page .case-next p {
+  margin: 0 0 0.25rem;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.case-study-page .case-next a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--heading-color);
+}
+
+.case-study-page .case-next a:hover { color: var(--accent-color); }
+
+/* ---------- Dark mode (follows the visitor's system setting) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-primary: #5aa7ff;
+    --color-primary-dark: #8cc2ff;
+    --color-background: #0f1318;
+    --color-surface: #171c23;
+    --color-text-primary: #cdd5df;
+    --color-text-secondary: #a3afbd;
+    --color-heading: #f1f4f8;
+    --color-border: #2a313b;
+    --color-light-background: #13181e;
+    --contrast-color: #0b0f14;
+  }
+
+  .light-background {
+    --color-background: var(--color-light-background);
+    --color-surface: #1b2129;
+  }
+
+  .header .header-container,
+  .mobile-nav-active .navmenu > ul {
+    background-color: var(--color-surface) !important;
+  }
+
+  .navmenu a,
+  .header .logo h1,
+  .header .header-social-links a,
+  .mobile-nav-toggle {
+    color: var(--color-text-primary);
+  }
+
+  .navmenu a.active,
+  .navmenu a:hover { color: var(--color-primary); }
+
+  .hero .hero-image img {
+    /* the hero image has a white matte; sink it into the page */
+    mix-blend-mode: multiply;
+    filter: brightness(0.92);
+  }
+
+  .contact .contact-form.card,
+  .portfolio .portfolio-card,
+  .contact .form-control {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+  }
+
+  .form-control::placeholder { color: #7d8896; }
+
+  ::selection { color: #fff; }
+}

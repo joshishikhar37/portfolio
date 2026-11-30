@@ -1,4 +1,5 @@
-vendor/
+/vendor/
+/_legacy/vendor/
 .env
 export-netlify-*.tar.gz
 export-netlify-*.zip
