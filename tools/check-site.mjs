@@ -4,6 +4,7 @@
 // missing SEO basics, broken sitemap, misconfigured Netlify form, leftover placeholders.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(process.argv[2] || 'site');
 const SITE_URL = 'https://joshishikhar.com.np/';
@@ -115,6 +116,23 @@ for (const file of cssFiles) {
       const url = SITE_URL + (rel === 'index.html' ? '' : rel);
       if (!locs.includes(url)) fail(file, `page not in sitemap: ${rel}`);
     }
+  }
+}
+
+// facts checklist: published facts must stay on the home page, retired claims must not come back
+{
+  const factsFile = join(dirname(fileURLToPath(import.meta.url)), 'facts.json');
+  if (existsSync(factsFile)) {
+    const facts = JSON.parse(readFileSync(factsFile, 'utf8'));
+    const home = join(ROOT, 'index.html');
+    const html = readFileSync(home, 'utf8');
+    for (const fact of facts.home || []) if (!html.includes(fact)) fail(home, `missing published fact: "${fact}"`);
+    for (const page of htmlFiles) {
+      const h = readFileSync(page, 'utf8');
+      for (const bad of facts.forbidden || []) if (h.includes(bad)) fail(page, `retired claim present: "${bad}"`);
+    }
+  } else {
+    fail(factsFile, 'missing tools/facts.json');
   }
 }
 
