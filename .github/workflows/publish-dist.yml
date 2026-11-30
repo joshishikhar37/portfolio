@@ -1,11 +1,11 @@
-name: Publish Dist to gh-pages
+name: Publish site to gh-pages
 
 on:
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths:
-      - 'dist/**'
-      - 'export-netlify-*'
+      - 'site/**'
 
 jobs:
   publish:
@@ -15,41 +15,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find latest export archive (if any)
-        id: find_archive
-        run: |
-          shopt -s nullglob
-          archives=(export-netlify-*)
-          if [ ${#archives[@]} -gt 0 ]; then
-            latest=${archives[0]}
-            echo "archive=$latest" >> $GITHUB_OUTPUT
-          else
-            echo "archive=" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Prepare publish directory
-        id: prepare
-        run: |
-          PUBLISH_DIR=dist
-          if [ -n "${{ steps.find_archive.outputs.archive }}" ]; then
-            ARCHIVE=${{ steps.find_archive.outputs.archive }}
-            mkdir -p exported
-            if [[ "$ARCHIVE" == *.zip ]]; then
-              unzip -q "$ARCHIVE" -d exported
-            else
-              tar -xzf "$ARCHIVE" -C exported
-            fi
-            if [ -d exported/dist ]; then
-              PUBLISH_DIR=exported/dist
-            else
-              PUBLISH_DIR=exported
-            fi
-          fi
-          echo "publish_dir=$PUBLISH_DIR" >> $GITHUB_OUTPUT
-
       - name: Deploy to gh-pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ${{ steps.prepare.outputs.publish_dir }}
+          publish_dir: site
           publish_branch: gh-pages

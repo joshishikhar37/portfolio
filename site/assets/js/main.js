@@ -97,7 +97,8 @@
   /**
    * Animate the skills items on reveal
    */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
+  // Waypoints is no longer loaded (skills have no progress bars); skip if absent
+  let skillsAnimation = typeof Waypoint === 'undefined' ? [] : document.querySelectorAll('.skills-animation');
   skillsAnimation.forEach((item) => {
     new Waypoint({
       element: item,
