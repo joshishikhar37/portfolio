@@ -1,0 +1,7 @@
+{
+  "name": "shikhar/easyfolio-custom",
+  "description": "Customized EasyFolio portfolio with PHPMailer support",
+  "require": {
+    "phpmailer/phpmailer": "^6.8"
+  }
+}
