@@ -1,29 +1,25 @@
 # joshishikhar.com.np
 
-Personal portfolio of Shikhar Joshi. Plain static HTML/CSS/JS, no build step.
+Portfolio of Er. Shikhar Joshi. Plain static HTML, CSS and JS: no framework, no build step.
 
 ## Layout
 
 ```
-site/                     ← everything that gets deployed
-  index.html              ← home page (all sections)
-  projects/*.html         ← one case-study page per portfolio project
-  assets/css/
-    theme-config.css      ← colour, type and spacing tokens
-    main.css              ← EasyFolio template styles (avoid editing)
-    enhancements.css      ← motion, typography, button/card polish
-    site.css              ← section layouts, dark mode, case-study pages
-  assets/js/
-    main.js               ← template behaviour (nav, scrollspy, filters)
-    enhancements.js       ← hero entrance + contact form (Web3Forms)
-  assets/uploads/         ← your project and profile images
-  robots.txt, sitemap.xml
-_legacy/                  ← old PHP admin panel, template pages and docs (kept for reference, not deployed)
+site/                       everything Netlify deploys
+  index.html                home page
+  projects/*.html           one page per project
+  thanks.html, 404.html     form fallback and not-found page
+  assets/css/style.css      all styles
+  assets/js/site.js         header, hero entrance, contact form
+  assets/Er-Shikhar-Joshi-Resume.pdf
+  assets/uploads/portfolio/ project artwork
+tools/check-site.mjs        CI checks: links, SEO, sitemap, form, facts
+tools/facts.json            resume facts that must stay on the site
+netlify.toml                publish dir, redirects, caching
+_legacy/                    old PHP admin and template files (not deployed)
 ```
 
 ## Preview locally
-
-Open `site/index.html` in a browser, or serve the folder:
 
 ```
 npx serve site
@@ -31,23 +27,18 @@ npx serve site
 
 ## Contact form
 
-The form posts to [Web3Forms](https://web3forms.com), which works on static hosting.
-
-1. Create a free access key at web3forms.com using `joshishikhar05@gmail.com`.
-2. In `site/index.html`, replace `YOUR_WEB3FORMS_ACCESS_KEY` with that key.
-
-Until then the form shows a message asking visitors to email directly.
+Handled by Netlify Forms (no keys needed). Submissions appear in the Netlify dashboard under Forms.
 
 ## Editing content
 
-- **Text:** edit `site/index.html` directly.
-- **New project:** add a card in the Portfolio section of `index.html`, copy one of `site/projects/*.html`, and add the URL to `site/sitemap.xml`.
-- **Case studies:** each project page has a comment marking where to add *The problem*, *What I did* and *Outcome*.
+- **Text:** edit `site/index.html`.
+- **New project:** add an item to the Selected work list, copy one of `site/projects/*.html`, and add its URL to `site/sitemap.xml`.
+- **Resume changes:** replace `site/assets/Er-Shikhar-Joshi-Resume.pdf` and update `tools/facts.json` so CI checks the new facts.
 
 ## Deploy
 
-Pushing changes under `site/` to `main` runs `.github/workflows/publish-dist.yml`, which publishes `site/` to the `gh-pages` branch.
+Changes go through a pull request. CI must pass (branch protection on `main`), Netlify builds a deploy preview, and merging to `main` deploys the live site.
 
 ## Credits
 
-Based on the EasyFolio template by BootstrapMade (footer credit required by its free licence). Third-party licences are in `site/assets/vendor/licenses/` and `THIRD_PARTY.md`.
+Design and code are custom. Fonts: Source Serif 4 and Schibsted Grotesk (Google Fonts, SIL Open Font License).

@@ -4,6 +4,7 @@
 // missing SEO basics, broken sitemap, misconfigured Netlify form, leftover placeholders.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(process.argv[2] || 'site');
 const SITE_URL = 'https://joshishikhar.com.np/';
@@ -115,6 +116,37 @@ for (const file of cssFiles) {
       const url = SITE_URL + (rel === 'index.html' ? '' : rel);
       if (!locs.includes(url)) fail(file, `page not in sitemap: ${rel}`);
     }
+  }
+}
+
+// facts checklist: published facts must stay on the home page, retired claims must not come back
+{
+  const factsFile = join(dirname(fileURLToPath(import.meta.url)), 'facts.json');
+  if (existsSync(factsFile)) {
+    const facts = JSON.parse(readFileSync(factsFile, 'utf8'));
+    const home = join(ROOT, 'index.html');
+    const html = readFileSync(home, 'utf8');
+    if (facts.experienceSince) {
+      const [y, m] = facts.experienceSince.split('-').map(Number);
+      const now = new Date();
+      const expected = now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+      const spans = [...html.matchAll(/<span class="years" data-since="([^"]+)">(\d+)<\/span>\+ years/g)];
+      if (!spans.length) fail(home, 'experience years should use <span class="years" data-since="…">N</span>+ years');
+      for (const [, since, n] of spans) {
+        if (since !== facts.experienceSince) fail(home, `years data-since is ${since}, facts.json says ${facts.experienceSince}`);
+        if (+n !== expected && +n !== expected - 1) fail(home, `experience fallback is ${n}+, calculation from ${facts.experienceSince} gives ${expected}+`);
+      }
+      for (const [, n] of html.matchAll(/content="[^"]*?(\d+)\+ years/g)) {
+        if (+n !== expected && +n !== expected - 1) fail(home, `meta tag says ${n}+ years, calculation gives ${expected}+`);
+      }
+    }
+    for (const fact of facts.home || []) if (!html.includes(fact)) fail(home, `missing published fact: "${fact}"`);
+    for (const page of htmlFiles) {
+      const h = readFileSync(page, 'utf8');
+      for (const bad of facts.forbidden || []) if (h.includes(bad)) fail(page, `retired claim present: "${bad}"`);
+    }
+  } else {
+    fail(factsFile, 'missing tools/facts.json');
   }
 }
 
