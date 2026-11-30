@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
   <link href="assets/css/style.css" rel="stylesheet">
   <script type="application/ld+json">
   {
@@ -46,6 +47,10 @@
         <a class="nav-link" href="#approach">Approach</a>
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#experience">Experience</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
         <a class="btn btn-sm" href="#contact">Get in touch</a>
       </nav>
     </div>
@@ -54,20 +59,52 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap">
-        <h1 data-rise>I run software projects from scope to launch, <em>remotely</em>.</h1>
-        <p class="lede" data-rise>Project Manager at The Virtual CTO, an Australian company I work with remotely from Kathmandu. 6+ years across SaaS delivery, UX and IT operations: I plan the work, run the sprints, manage risk and stakeholders, and design the screens when a project needs it.</p>
-        <div class="actions" data-rise>
-          <a class="btn" href="#contact">Schedule a call
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a class="btn btn-quiet" href="assets/Er-Shikhar-Joshi-Resume.pdf" download>Download resume (PDF)</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 data-rise>I run software projects from scope to launch, <em>remotely</em>.</h1>
+            <p class="lede" data-rise>Project Manager at The Virtual CTO, an Australian company I work with remotely from Kathmandu. 6+ years across SaaS delivery, UX and IT operations: I plan the work, run the sprints, manage risk and stakeholders, and design the screens when a project needs it.</p>
+            <div class="actions" data-rise>
+              <a class="btn" href="#contact">Schedule a call
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-quiet" href="assets/Er-Shikhar-Joshi-Resume.pdf" download>Download resume (PDF)</a>
+            </div>
+          </div>
+
+          <aside class="panel" data-rise aria-label="Working together">
+            <div class="panel-row">
+              <span class="panel-label">Available now</span>
+              <span class="status"><span class="dot" aria-hidden="true"></span>Open to full-time remote roles; contract welcome</span>
+            </div>
+
+            <div class="panel-row hours">
+              <div class="hours-head">
+                <span class="panel-label">My working hours <span class="hours-tz"></span></span>
+                <span class="clock" aria-live="off">Kathmandu <time class="clock-time">—</time></span>
+              </div>
+              <p class="hours-range"><strong class="hours-local">9:00–17:00 Kathmandu (UTC+5:45)</strong> <span class="hours-note">flexible to overlap with your team</span></p>
+              <div class="dayline" aria-hidden="true">
+                <span class="dayline-span"></span>
+                <span class="dayline-now"></span>
+              </div>
+              <div class="dayline-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+
+            <div class="panel-row">
+              <span class="panel-label">Currently</span>
+              <ul class="current">
+                <li><strong>The Virtual CTO</strong><span>Project Manager &amp; UI/UX Designer · Sydney (remote)</span></li>
+                <li><strong>Sastra</strong><span>Partner projects: ERP, mailing, cloud automation</span></li>
+              </ul>
+            </div>
+          </aside>
         </div>
 
         <dl class="facts" data-rise>
-          <div><dt>Current role</dt><dd>Project Manager, The Virtual CTO</dd></div>
           <div><dt>Experience</dt><dd>6+ years</dd></div>
           <div><dt>Based in</dt><dd>Kathmandu, Nepal (UTC+5:45)</dd></div>
-          <div><dt>Open to</dt><dd>Full-time remote roles; contract welcome</dd></div>
+          <div><dt>Languages</dt><dd>English, Nepali, Hindi</dd></div>
+          <div><dt>Education</dt><dd>B.E. in Information Science</dd></div>
         </dl>
       </div>
     </section>
