@@ -3,7 +3,6 @@
   "home": [
     "Er. Shikhar Joshi",
     "Project Manager",
-    "6+ years",
     "Kathmandu, Nepal",
     "The Virtual CTO",
     "Sydney, Australia (Remote)",
@@ -32,10 +31,12 @@
     "linkedin.com/in/joshishikhar"
   ],
   "forbidden": [
-    "8+ years",
     "Product Manager",
     "I.T. Head",
     "React Front-End Developer",
-    "UI/UX Engineer"
-  ]
+    "UI/UX Engineer",
+    "6+ years"
+  ],
+  "experienceSince": "2018-06",
+  "_experience": "Years of experience are counted from experienceSince (first job, Level-1 Support Engineer). The page computes them in JS; CI checks the HTML fallback is current."
 }

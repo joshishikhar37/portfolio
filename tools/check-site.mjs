@@ -126,6 +126,20 @@ for (const file of cssFiles) {
     const facts = JSON.parse(readFileSync(factsFile, 'utf8'));
     const home = join(ROOT, 'index.html');
     const html = readFileSync(home, 'utf8');
+    if (facts.experienceSince) {
+      const [y, m] = facts.experienceSince.split('-').map(Number);
+      const now = new Date();
+      const expected = now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+      const spans = [...html.matchAll(/<span class="years" data-since="([^"]+)">(\d+)<\/span>\+ years/g)];
+      if (!spans.length) fail(home, 'experience years should use <span class="years" data-since="…">N</span>+ years');
+      for (const [, since, n] of spans) {
+        if (since !== facts.experienceSince) fail(home, `years data-since is ${since}, facts.json says ${facts.experienceSince}`);
+        if (+n !== expected && +n !== expected - 1) fail(home, `experience fallback is ${n}+, calculation from ${facts.experienceSince} gives ${expected}+`);
+      }
+      for (const [, n] of html.matchAll(/content="[^"]*?(\d+)\+ years/g)) {
+        if (+n !== expected && +n !== expected - 1) fail(home, `meta tag says ${n}+ years, calculation gives ${expected}+`);
+      }
+    }
     for (const fact of facts.home || []) if (!html.includes(fact)) fail(home, `missing published fact: "${fact}"`);
     for (const page of htmlFiles) {
       const h = readFileSync(page, 'utf8');

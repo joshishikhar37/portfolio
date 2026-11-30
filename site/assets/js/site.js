@@ -29,6 +29,15 @@
   if (systemDark.addEventListener) systemDark.addEventListener("change", paintToggle);
   paintToggle();
 
+  /* ---------- Years of experience, counted from the first job ---------- */
+  document.querySelectorAll(".years[data-since]").forEach(function (el) {
+    var parts = el.getAttribute("data-since").split("-");
+    var since = new Date(+parts[0], (+parts[1] || 1) - 1, 1);
+    var now = new Date();
+    var years = now.getFullYear() - since.getFullYear() - (now.getMonth() < since.getMonth() ? 1 : 0);
+    if (years > 0) el.textContent = String(years);
+  });
+
   /* ---------- Header rule once scrolled ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
