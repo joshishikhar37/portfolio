@@ -1,8 +1,59 @@
 [build]
-  publish = "."
+  publish = "site"
   command = ""
 
+# Old template pages that are live today -> new locations
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/portfolio-details.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-details.php"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-1.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-2.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-3.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-4.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-5.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-6.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/service-details.html"
+  to = "/#services"
+  status = 301
+
+[[redirects]]
+  from = "/starter-page.html"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -1,0 +1,114 @@
+{
+    "about": {
+        "subtitle": "About Me",
+        "title": "Project Manager & UI/UX Designer",
+        "intro": "I transform complex ideas into intuitive digital experiences through strategic project management and user-centered design. With 8+ years of experience, I specialize in full-cycle project delivery using Agile methodologies, combining technical expertise with creative problem-solving to drive business results.",
+        "description": "My approach integrates project management excellence with UI/UX design principles to ensure every deliverable exceeds expectations and delights users.",
+        "personalInfo": {
+            "name": "Er. Shikhar Joshi",
+            "phone": "+977 9845112233",
+            "location": "Nepal",
+            "email": "joshishikhar05@gmail.com",
+            "specialization": "Project Management",
+            "expertise": "Agile & UI/UX"
+        }
+    },
+    "stats": [
+        {
+            "number": "8+",
+            "label": "Years Experience"
+        },
+        {
+            "number": "10+",
+            "label": "Projects Delivered"
+        },
+        {
+            "number": "8+",
+            "label": "Happy Clients"
+        }
+    ],
+    "skills": [
+        {
+            "name": "Project Management",
+            "description": "End-to-end project delivery with Agile and Scrum methodologies.",
+            "percentage": 95
+        },
+        {
+            "name": "UI/UX Design",
+            "description": "User-centered design with Figma and design thinking principles.",
+            "percentage": 85
+        },
+        {
+            "name": "Team Leadership",
+            "description": "Cross-functional team management and stakeholder communication.",
+            "percentage": 90
+        },
+        {
+            "name": "React Front-End",
+            "description": "Frontend development expertise with modern React patterns.",
+            "percentage": 60
+        }
+    ],
+    "portfolio": [
+        {
+            "id": 1,
+            "category": "filter-web",
+            "categoryLabel": "Web Application",
+            "title": "Hospital Management System (H.M.S)",
+            "description": "Led project delivery with UX design, process flow architecture, and full frontend implementation. Managed project timeline and stakeholder coordination across development team.",
+            "image": "portfolio-1.webp"
+        },
+        {
+            "id": 2,
+            "category": "filter-design",
+            "categoryLabel": "Design System",
+            "title": "Comprehensive UI Component Library",
+            "description": "Directed design system creation for multi-product ecosystem. Managed design standards, component documentation, and cross-team adoption strategy.",
+            "image": "portfolio-10.webp"
+        },
+        {
+            "id": 3,
+            "category": "filter-management",
+            "categoryLabel": "Project Management",
+            "title": "Agile Transformation Initiative",
+            "description": "Managed enterprise-wide Agile transformation for team members across multiple projects. Implemented Agile practices and coached teams for improved delivery efficiency.",
+            "image": "portfolio-7.webp"
+        },
+        {
+            "id": 5,
+            "category": "filter-management",
+            "categoryLabel": "Project Management",
+            "title": "SaaS Platform Redesign and Project Leadership",
+            "description": "Project Manager for complete UI/UX redesign initiative. Led cross-functional team, managed project scope and timeline, orchestrated deliverables resulting in 45% improvement in user experience.",
+            "image": "portfolio-1764233061.jpg"
+        },
+        {
+            "id": 6,
+            "category": "filter-management",
+            "categoryLabel": "Project Management",
+            "title": "Everest Butchery Project (SaaS)",
+            "description": "Project Manager and Technical Lead responsible for end-to-end delivery. Managed UX design, application architecture, frontend development, and state management implementation. Coordinated team execution and delivery.",
+            "image": "portfolio-1764232986.png"
+        }
+    ],
+    "services": [
+        {
+            "id": 1,
+            "title": "Product Strategy",
+            "subtitle": "Roadmaps & Vision",
+            "description": "Define product direction, align stakeholders, and build roadmaps that deliver measurable business outcomes."
+        },
+        {
+            "id": 2,
+            "title": "UI/UX Design",
+            "subtitle": "Design Systems & Research",
+            "description": "User research, interface design and design systems to ensure responsive,consistent, usable experiences across products."
+        },
+        {
+            "id": 3,
+            "title": "Agile Transformation",
+            "subtitle": "Delivery & Coaching",
+            "description": "Implement Agile practices, optimize delivery flows and coach teams for faster, predictable outcomes."
+        }
+    ]
+}
