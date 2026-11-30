@@ -14,7 +14,32 @@
   status = 301
 
 [[redirects]]
-  from = "/portfolio-:n.html"
+  from = "/portfolio-1.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-2.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-3.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-4.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-5.html"
+  to = "/#portfolio"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio-6.html"
   to = "/#portfolio"
   status = 301
 
