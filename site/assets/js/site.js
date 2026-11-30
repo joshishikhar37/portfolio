@@ -106,7 +106,7 @@
     }
 
     var groups = [
-      ".section-head", ".approach > div", ".work-item", ".nda", ".role", ".edu",
+      ".section-head", ".approach > div", ".work-item", ".nda", ".role",
       ".toolkit > div", ".contact-grid > *", ".page .case-facts", ".page .case-figure",
       ".page .case-body", ".page .next-case"
     ];

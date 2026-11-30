@@ -322,15 +322,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 @media (max-width: 720px) { .role { grid-template-columns: 1fr; } }
 
-.edu {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: 0.5rem 3rem;
-  margin-top: 1rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--rule);
-}
-@media (max-width: 720px) { .edu { grid-template-columns: 1fr; } }
 
 /* ---------- Toolkit ---------- */
 .toolkit {
