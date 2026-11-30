@@ -36,7 +36,8 @@
 })();
 
 /**
- * Contact form: posts to Web3Forms (works on static hosting).
+ * Contact form: Netlify Forms, submitted in place so the visitor stays on the page.
+ * Without JS the form still posts normally and lands on /thanks.html.
  */
 (function () {
   "use strict";
@@ -56,28 +57,20 @@
       form.reportValidity();
       return;
     }
-    if (form.botcheck && form.botcheck.checked) return; // honeypot
-
-    const key = form.access_key.value;
-    if (!key || key.indexOf("YOUR_") === 0) {
-      show("The form isn't connected yet. Email joshishikhar05@gmail.com directly.", "error");
-      return;
-    }
 
     button.setAttribute("aria-busy", "true");
     show("Sending…");
     try {
-      const res = await fetch(form.action, {
+      const res = await fetch("/", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
       });
-      const data = await res.json().catch(function () { return {}; });
-      if (res.ok && data.success) {
+      if (res.ok) {
         form.reset();
         show("Thanks, your message is on its way. I'll reply by email.", "ok");
       } else {
-        show((data && data.message) || "That didn't go through. Try again, or email joshishikhar05@gmail.com.", "error");
+        show("That didn't go through. Try again, or email joshishikhar05@gmail.com.", "error");
       }
     } catch (err) {
       show("Couldn't reach the server. Check your connection, or email joshishikhar05@gmail.com.", "error");
